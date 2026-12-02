@@ -13499,7 +13499,7 @@ index 0000000..5c2ff68
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJDeleted.java b/TMessagesProj/src/main/java/uz/aloj/AloJDeleted.java
 new file mode 100644
-index 0000000..580609b
+index 0000000..dff3119
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/AloJDeleted.java
 @@ -0,0 +1,242 @@
@@ -13536,7 +13536,7 @@ index 0000000..580609b
 +
 +    private static final int CACHE = 4000, LOG = 300;
 +
-+    private static final class Entry {
++    private static final class Rec {
 +        long did;
 +        int id;
 +        String text;
@@ -13544,9 +13544,9 @@ index 0000000..580609b
 +        int date;
 +    }
 +
-+    private static final LinkedHashMap<String, Entry> cache = new LinkedHashMap<String, Entry>(256, 0.75f, true) {
++    private static final LinkedHashMap<String, Rec> cache = new LinkedHashMap<String, Rec>(256, 0.75f, true) {
 +        @Override
-+        protected boolean removeEldestEntry(Map.Entry<String, Entry> eldest) {
++        protected boolean removeEldestEntry(Map.Entry<String, Rec> eldest) {
 +            return size() > CACHE;
 +        }
 +    };
@@ -13596,7 +13596,7 @@ index 0000000..580609b
 +    private static void put(int acc, TLRPC.Message m) {
 +        if (m == null || m.out || TextUtils.isEmpty(m.message)) return;
 +        long did = MessageObject.getDialogId(m);
-+        Entry e = new Entry();
++        Rec e = new Rec();
 +        e.did = did;
 +        e.id = m.id;
 +        e.text = m.message.length() > 1500 ? m.message.substring(0, 1500) : m.message;
@@ -13628,7 +13628,7 @@ index 0000000..580609b
 +        try {
 +            long did = MessageObject.getDialogId(m);
 +            String k = key(acc, did, m.id);
-+            Entry old;
++            Rec old;
 +            synchronized (cache) {
 +                old = cache.get(k);
 +            }
@@ -13644,7 +13644,7 @@ index 0000000..580609b
 +        if (ids == null || !enabled()) return;
 +        try {
 +            for (Integer id : ids) {
-+                Entry e;
++                Rec e;
 +                String k = acc + ":" + channelDid + ":" + id;
 +                synchronized (cache) {
 +                    e = cache.remove(k);
