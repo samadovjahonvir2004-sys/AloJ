@@ -10404,10 +10404,10 @@ index 0000000..18e904e
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/AloJHubActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/AloJHubActivity.java
 new file mode 100644
-index 0000000..953a045
+index 0000000..85260d3
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/AloJHubActivity.java
-@@ -0,0 +1,334 @@
+@@ -0,0 +1,361 @@
 +package org.telegram.ui;
 +
 +import static org.telegram.messenger.AndroidUtilities.dp;
@@ -10508,36 +10508,42 @@ index 0000000..953a045
 +        return fragmentView = contentView;
 +    }
 +
++    private static final int ID_LENTA = 20, ID_LIVE = 21, ID_DELETED = 22, ID_STARS = 23, ID_SECURITY = 24, ID_TIME = 25, ID_FAMILY = 26;
++
 +    private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
-+        items.add(UItem.asHeader(uz.aloj.L.t("Asosiy", "Основное")));
-+        items.add(UItem.asButton(ID_CONTACTS, R.drawable.msg_contacts, uz.aloj.L.t("Kontaktlar", "Контакты")));
-+        items.add(UItem.asButton(ID_BOZOR, R.drawable.msg_payment_card, uz.aloj.L.t("Bozor", "Базар"), uz.aloj.L.t("YANGI", "НОВОЕ")));
++        items.add(UItem.asHeader(uz.aloj.L.t("Bo'limlar", "Разделы")));
++        items.add(UItem.asButton(ID_BOZOR, R.drawable.aloj_tab_bozor, uz.aloj.L.t("Bozor", "Базар"), uz.aloj.L.t("e'lonlar", "объявления")));
++        items.add(UItem.asButton(ID_LENTA, R.drawable.aloj_tab_lenta, uz.aloj.L.t("Lenta", "Лента"), uz.aloj.L.t("kanallar, videolar", "каналы, видео")));
++        items.add(UItem.asButton(ID_LIVE, R.drawable.msg_voicechat, uz.aloj.L.t("Jonli efirga chiqish", "Прямой эфир"), uz.aloj.L.t("bepul", "бесплатно")));
 +        items.add(UItem.asShadow(null));
 +
-+        items.add(UItem.asHeader(uz.aloj.L.t("Muloqot", "Общение")));
-+        items.add(UItem.asButton(ID_TRANSLIT, R.drawable.msg_text_outlined, uz.aloj.L.t("Lotin ↔ Kirill o'girgich", "Латиница ↔ кириллица")));
-+        items.add(UItem.asButton(ID_VOICE, R.drawable.msg_voicechat, uz.aloj.L.t("Tarjima va ovoz bilan yozish", "Перевод и голосовой ввод"), uz.aloj.L.t("chatda", "в чате")));
++        items.add(UItem.asHeader(uz.aloj.L.t("Xabarlar", "Сообщения")));
++        items.add(UItem.asButton(ID_STARS, R.drawable.msg_fave, uz.aloj.L.t("Muhim xabarlar", "Важные сообщения")));
++        items.add(UItem.asButton(ID_DELETED, R.drawable.msg_delete, uz.aloj.L.t("O'chirilgan xabarlar", "Удалённые сообщения")));
++        items.add(UItem.asButton(ID_VOICE, R.drawable.msg_translate, uz.aloj.L.t("Tarjima va ovoz bilan yozish", "Перевод и голосовой ввод"), uz.aloj.L.t("chatda ✨", "в чате ✨")));
++        items.add(UItem.asButton(ID_TRANSLIT, R.drawable.msg_text_outlined, uz.aloj.L.t("Lotin ↔ Kirill", "Латиница ↔ кириллица")));
++        items.add(UItem.asButton(ID_RATES, R.drawable.msg_stats, uz.aloj.L.t("Valyuta kursi", "Курс валют"), uz.aloj.L.t("Markaziy bank", "ЦБ")));
 +        items.add(UItem.asShadow(null));
 +
 +        items.add(UItem.asHeader(uz.aloj.L.t("Ko'rinish", "Внешний вид")));
-+        items.add(UItem.asButton(ID_DESIGN, R.drawable.msg_theme, uz.aloj.L.t("🎨 AloJ dizayn", "🎨 Дизайн AloJ"), uz.aloj.L.t("neon, oboy", "неон, обои")));
++        items.add(UItem.asButton(ID_DESIGN, R.drawable.msg_theme, uz.aloj.L.t("AloJ dizayn", "Дизайн AloJ"), uz.aloj.L.t("neon, oboy, ikonka", "неон, обои, иконка")));
 +        items.add(UItem.asShadow(null));
 +
-+        items.add(UItem.asHeader(uz.aloj.L.t("Maxfiylik", "Приватность")));
-+        items.add(UItem.asCheck(ID_HIDE_TYPING, uz.aloj.L.t("\"Yozmoqda...\" holatini yubormaslik", "Не отправлять «печатает...»")).setChecked(AloJConfig.hideTyping()));
-+        items.add(UItem.asCheck(ID_HIDE_ONLINE, uz.aloj.L.t("Onlayn ekanimni ko'rsatmaslik", "Не показывать, что я в сети")).setChecked(AloJConfig.hideOnline()));
++        items.add(UItem.asHeader(uz.aloj.L.t("Arvoh rejimi", "Режим «призрак»")));
++        items.add(UItem.asCheck(ID_HIDE_TYPING, uz.aloj.L.t("\"Yozmoqda...\" ko'rinmasin", "Не показывать «печатает...»")).setChecked(AloJConfig.hideTyping()));
++        items.add(UItem.asCheck(ID_HIDE_ONLINE, uz.aloj.L.t("Onlayn ekanim ko'rinmasin", "Не показывать «в сети»")).setChecked(AloJConfig.hideOnline()));
 +        items.add(UItem.asCheck(ID_HIDE_STORIES, uz.aloj.L.t("Hikoyalar qatorini yashirish", "Скрыть ленту историй")).setChecked(AloJConfig.hideStories()));
-+        items.add(UItem.asShadow(uz.aloj.L.t("Arvoh rejimi: boshqalar siz yozayotganingizni va onlayn ekaningizni ko'rmaydi.", "Режим «призрак»: другие не видят, что вы печатаете и что вы в сети.")));
-+
-+        items.add(UItem.asHeader(uz.aloj.L.t("Himoya", "Защита")));
-+        items.add(UItem.asButton(ID_FRAUD, R.drawable.msg_report, uz.aloj.L.t("Firibgarlikdan himoya", "Защита от мошенников"), uz.aloj.L.t("yoqilgan", "включена")));
-+        items.add(UItem.asButton(ID_REMOTE, R.drawable.msg_permissions, uz.aloj.L.t("Masofaviy yordam", "Удалённая помощь"), uz.aloj.L.t("telefonni masofadan boshqarish", "управление телефоном")));
 +        items.add(UItem.asShadow(null));
 +
-+        items.add(UItem.asHeader(uz.aloj.L.t("Qulaylik", "Удобство")));
-+        items.add(UItem.asButton(ID_RATES, R.drawable.msg_stats, uz.aloj.L.t("Valyuta kursi (Markaziy bank)", "Курс валют (ЦБ)")));
-+        items.add(UItem.asCheck(ID_SIMPLE, uz.aloj.L.t("Oddiy rejim (katta yozuv, kam narsa)", "Простой режим (крупный шрифт)")).setChecked(AloJConfig.simpleMode()));
-+        items.add(UItem.asButton(ID_PREMIUM, R.drawable.msg_gift_premium, "AloJ Premium", uz.aloj.L.t("tez kunda", "скоро")));
++        items.add(UItem.asHeader(uz.aloj.L.t("Xavfsizlik", "Безопасность")));
++        items.add(UItem.asButton(ID_SECURITY, R.drawable.outline_shield_check, uz.aloj.L.t("Xavfsizlik tekshiruvi", "Проверка безопасности")));
++        items.add(UItem.asButton(ID_FRAUD, R.drawable.msg_report, uz.aloj.L.t("Firibgarlikdan himoya", "Защита от мошенников"), uz.aloj.L.t("yoqilgan", "включена")));
++        items.add(UItem.asButton(ID_REMOTE, R.drawable.msg_permissions, uz.aloj.L.t("Masofaviy yordam", "Удалённая помощь")));
++        items.add(UItem.asShadow(null));
++
++        items.add(UItem.asHeader(uz.aloj.L.t("Vaqt va oila", "Время и семья")));
++        items.add(UItem.asButton(ID_TIME, R.drawable.msg_stats, uz.aloj.L.t("Vaqtim", "Моё время"), uz.aloj.AloJApp.format(uz.aloj.AloJApp.todaySeconds())));
++        items.add(UItem.asButton(ID_FAMILY, R.drawable.msg_contacts, uz.aloj.L.t("Oila rejimi", "Семейный режим"), uz.aloj.AloJFamily.on() ? uz.aloj.L.t("yoqiq", "вкл") : null));
 +        items.add(UItem.asShadow(null));
 +
 +        items.add(UItem.asButton(ID_ABOUT, R.drawable.msg_info, uz.aloj.L.t("AloJ haqida", "Об AloJ")));
@@ -10593,6 +10599,27 @@ index 0000000..953a045
 +                break;
 +            case ID_REMOTE:
 +                uz.aloj.AloJRemote.show(this);
++                break;
++            case ID_LENTA:
++                presentFragment(new uz.aloj.AloJLentaActivity());
++                break;
++            case ID_LIVE:
++                uz.aloj.AloJLive.showPicker(this);
++                break;
++            case ID_DELETED:
++                uz.aloj.AloJDeleted.showDeleted(this, 0);
++                break;
++            case ID_STARS:
++                uz.aloj.AloJChatPlus.showStars(this, 0);
++                break;
++            case ID_SECURITY:
++                uz.aloj.AloJSecurityCheck.show(this);
++                break;
++            case ID_TIME:
++                uz.aloj.AloJApp.showUsage(this);
++                break;
++            case ID_FAMILY:
++                uz.aloj.AloJFamily.showSettings(this);
 +                break;
 +            default:
 +                toast(uz.aloj.L.t("Bu funksiya tez kunda qo'shiladi", "Эта функция скоро появится"));
@@ -10861,7 +10888,7 @@ index 83cbe6c..a5515ce 100644
          GRAM(R.raw.gram, R.raw.gram_reverse),
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index e6478ee..fceecc2 100644
+index e6478ee..0ba62ea 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 @@ -617,6 +617,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
@@ -10879,7 +10906,18 @@ index e6478ee..fceecc2 100644
      private DialogsActivityTopBubblesFadeView topBubblesFadeView;
      private ActiveGiftAuctionsHintCell activeGiftAuctionsHintCell;
      private DialogsHintCell dialogsHintCell;
-@@ -3242,6 +3250,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -807,6 +815,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         private boolean prepareForMoving(MotionEvent ev, boolean forward) {
+             int id = filterTabsView.getNextPageId(forward);
+             if (id < 0) {
++                if (!forward && initialDialogsType == DIALOGS_TYPE_DEFAULT && folderId == 0 && communityId == 0 && !onlySelect && !searchIsShowed && !actionBar.isActionModeShowed()) {
++                    maybeStartTracking = false;
++                    uz.aloj.AloJDrawer.show(DialogsActivity.this);
++                }
+                 return false;
+             }
+             getParent().requestDisallowInterceptTouchEvent(true);
+@@ -3242,6 +3254,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              @Override
              public void onSearchExpand() {
                  searching = true;
@@ -10887,15 +10925,29 @@ index e6478ee..fceecc2 100644
                  if (switchItem != null) {
                      switchItem.setVisibility(View.GONE);
                  }
-@@ -3300,6 +3309,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3300,6 +3313,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
  
              @Override
              public void onSearchCollapse() {
 +                alojWidgetVisible(true);
++                if (initialDialogsType == DIALOGS_TYPE_DEFAULT && folderId == 0 && communityId == 0 && !onlySelect && searchString == null && actionBar.getBackButton() != null && !(actionBar.getBackButton().getDrawable() instanceof MenuDrawable)) {
++                    MenuDrawable md = new MenuDrawable();
++                    md.setRoundCap();
++                    actionBar.setBackButtonDrawable(md);
++                }
                  if (fragmentSearchField != null) {
                      fragmentSearchField.clearSearchFiltersWithCallback();
                  }
-@@ -3436,11 +3446,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3361,7 +3380,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         });
+         fragmentSearchFieldWatcher.setDoNotCloseAfterFieldEmpty();
+ 
+-        if (initialDialogsType == DIALOGS_TYPE_DEFAULT) {
++        if (initialDialogsType == DIALOGS_TYPE_DEFAULT && (folderId != 0 || communityId != 0)) {
+             optionsItem = menu.addItem(4, R.drawable.ic_ab_other);
+             optionsItem.setContentDescription(LocaleController.getString(R.string.AccDescrMoreOptions));
+             optionsItem.setOnClickListener(v -> {
+@@ -3436,11 +3455,17 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              } else {
                  statusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(null, dp(26));
                  statusDrawable.center = true;
@@ -10906,10 +10958,25 @@ index e6478ee..fceecc2 100644
                  // theme hook only recolors when the color differs from the last one applied
 -                logoDrawable.setColorFilter(lastLogoDrawableColor = getThemedColor(Theme.key_telegram_color_dialogsLogo), PorterDuff.Mode.MULTIPLY);
 +                lastLogoDrawableColor = getThemedColor(Theme.key_telegram_color_dialogsLogo); // AloJ: gradient logo keeps its own colors
++                if (initialDialogsType == DIALOGS_TYPE_DEFAULT && !onlySelect && searchString == null) {
++                    MenuDrawable alojMenu = new MenuDrawable();
++                    alojMenu.setRoundCap();
++                    actionBar.setBackButtonDrawable(alojMenu);
++                    actionBar.setBackButtonContentDescription(uz.aloj.L.t("Menyu", "Меню"));
++                }
                  SpannableStringBuilder ssb = new SpannableStringBuilder(getString(R.string.AppName));
                  ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                  actionBar.setTitle(ssb, statusDrawable);
-@@ -4767,6 +4777,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -3820,6 +3845,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+                         }
+                     } else if (onlySelect || folderId != 0 || communityId != 0) {
+                         finishFragment();
++                    } else if (initialDialogsType == DIALOGS_TYPE_DEFAULT) {
++                        uz.aloj.AloJDrawer.show(DialogsActivity.this);
+                     }
+                 } else if (id == 1) {
+                     if (getParentActivity() == null) {
+@@ -4767,6 +4794,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  updateDialogsHint();
              });
              topPanelLayout.addView(dialogsHintCell);
@@ -10926,7 +10993,16 @@ index e6478ee..fceecc2 100644
  
  
              if (communityId != 0) {
-@@ -13389,6 +13409,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13287,7 +13324,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+         if (forward) {
+             return isLastTab && !isFirstTab;
+         } else {
+-            return isFirstTab;
++            return isFirstTab && !(initialDialogsType == DIALOGS_TYPE_DEFAULT && folderId == 0 && communityId == 0);
+         }
+     }
+ 
+@@ -13389,6 +13426,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              Bundle args = new Bundle();
              presentFragment(new GroupCreateActivity(args));
          });
@@ -10942,7 +11018,7 @@ index e6478ee..fceecc2 100644
          io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {
              Bundle args = new Bundle();
              args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
-@@ -14284,7 +14313,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14284,7 +14330,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          final int logoColor = getThemedColor(Theme.key_telegram_color_dialogsLogo);
                          if (logoColor != lastLogoDrawableColor) {
                              lastLogoDrawableColor = logoColor;
@@ -11351,7 +11427,7 @@ index 50bc0a5..b66bff0 100644
              }
              if (lp < 1f) c.restore();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-index e2b917b..96425b8 100644
+index e2b917b..d56c184 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 @@ -714,6 +714,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
@@ -11364,7 +11440,7 @@ index e2b917b..96425b8 100644
      private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
          if (searchItem.isSearchFieldVisible2()) {
              items.add(UItem.asSpace(ActionBar.getCurrentActionBarHeight()));
-@@ -722,6 +725,29 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -722,6 +725,23 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
          }
  
          items.add(UItem.asCustomShadow(topView, 200 - 12));
@@ -11378,23 +11454,26 @@ index e2b917b..96425b8 100644
 +        items.add(UItem.asHeader("AloJ"));
 +        final int alojScore = uz.aloj.AloJSecurityCheck.lastScore;
 +        items.add(SettingCell.Factory.of(990002, 0xFF2BC46E, 0xFF14934B, R.drawable.outline_shield_check, uz.aloj.L.t("Xavfsizlik tekshiruvi", "Проверка безопасности"), uz.aloj.L.t("Parol, qurilmalar, raqam maxfiyligi", "Пароль, сеансы, скрытие номера"), alojScore >= 0 ? alojScore + "/100" : null));
-+        items.add(SettingCell.Factory.of(990003, 0xFFFF9A4A, 0xFFB14CFF, R.drawable.msg_theme, uz.aloj.L.t("AloJ dizayn", "Дизайн AloJ"), uz.aloj.L.t("Neon pufakchalar, jonli oboylar", "Неоновые пузыри, живые обои")));
 +        items.add(SettingCell.Factory.of(990005, 0xFF6C63FF, 0xFF3D35C9, R.drawable.msg_stats, uz.aloj.L.t("Vaqtim", "Моё время"), uz.aloj.L.t("Bugun qancha vaqt o'tkazdingiz, kunlik chegara", "Время в приложении и дневной лимит"), uz.aloj.AloJApp.format(uz.aloj.AloJApp.todaySeconds())));
 +        if (uz.aloj.AloJApp.cachedStorage < 0) {
 +            uz.aloj.AloJApp.computeStorage(() -> { if (listView != null) listView.adapter.update(false); });
 +        }
-+        items.add(SettingCell.Factory.of(990006, 0xFF2BB6A3, 0xFF168A7A, R.drawable.settings_data, uz.aloj.L.t("Xotira", "Память"), uz.aloj.L.t("Telefonda qancha joy egallagan, tozalash", "Сколько места занято, очистка"), uz.aloj.AloJApp.formatBytes(uz.aloj.AloJApp.cachedStorage)));
-+        items.add(SettingCell.Factory.of(990009, 0xFF4F9DFF, 0xFF2C3FB8, R.drawable.msg_videocall, uz.aloj.L.t("Masofaviy yordam", "Удалённая помощь"), uz.aloj.L.t("Telefonni masofadan boshqarish (AnyDesk kabi)", "Управление телефоном на расстоянии")));
 +        items.add(SettingCell.Factory.of(990010, 0xFF22C55E, 0xFF15803D, R.drawable.msg_contacts, uz.aloj.L.t("Oila rejimi", "Семейный режим"), uz.aloj.L.t("Farzand telefoni uchun: PIN, vaqt chegarasi", "Для ребёнка: PIN и лимит времени"), uz.aloj.AloJFamily.on() ? uz.aloj.L.t("Yoqiq", "Вкл") : null));
-+        items.add(SettingCell.Factory.of(990011, 0xFF94A3B8, 0xFF64748B, R.drawable.msg_delete, uz.aloj.L.t("O'chirilgan xabarlar", "Удалённые сообщения"), uz.aloj.L.t("Kimdir o'chirgan xabarlar shu yerda qoladi", "Удалённые собеседником сообщения")));
-+        items.add(SettingCell.Factory.of(990008, 0xFFFF5A5F, 0xFFD6336C, R.drawable.msg_voicechat, uz.aloj.L.t("Jonli efirga chiqish", "Прямой эфир"), uz.aloj.L.t("Kamera yoki ekran — bepul, minglab tomoshabin", "Камера или экран — бесплатно")));
-+        items.add(SettingCell.Factory.of(990004, 0xFFFF9A4A, 0xFFE8772F, R.drawable.aloj_tab_bozor, uz.aloj.L.t("Bozor", "Базар"), uz.aloj.L.t("Mening e'lonlarim va sevimlilar", "Мои объявления и избранное")));
-+        items.add(SettingCell.Factory.of(990001, 0xFFA35BFF, 0xFF6B33D6, R.drawable.aloj_sparkle, uz.aloj.L.t("Barcha AloJ imkoniyatlari", "Все возможности AloJ"), uz.aloj.L.t("Tarjima, valyuta, firibgarlikdan himoya", "Перевод, курсы, защита от мошенников")));
++        items.add(SettingCell.Factory.of(990001, 0xFFA35BFF, 0xFF6B33D6, R.drawable.aloj_sparkle, uz.aloj.L.t("AloJ imkoniyatlari", "Возможности AloJ"), uz.aloj.L.t("Bozor, Lenta, dizayn, arvoh, o'chirilganlar, masofaviy yordam", "Базар, Лента, дизайн, призрак, удалённые, удалённая помощь")));
 +        items.add(UItem.asShadow(null));
  
          accountNumbers.clear();
          for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-@@ -812,26 +838,29 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -799,7 +819,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+         items.add(SettingCell.Factory.of(2, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_chat, getString(R.string.SettingsChat), getString(R.string.SettingsChatInfo)));
+         items.add(SettingCell.Factory.of(3, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_privacy, getString(R.string.SettingsPrivacySecurity), getString(R.string.SettingsPrivacySecurityInfo)));
+         items.add(SettingCell.Factory.of(5, IconBackgroundColors.RED.top, IconBackgroundColors.RED.bottom, R.drawable.settings_sounds, getString(R.string.SettingsNotifications), getString(R.string.SettingsNotificationsInfo)));
+-        items.add(SettingCell.Factory.of(6, IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom, R.drawable.settings_data, getString(R.string.SettingsData), getString(R.string.SettingsDataInfo)));
++        items.add(SettingCell.Factory.of(6, IconBackgroundColors.BLUE_DEEP.top, IconBackgroundColors.BLUE_DEEP.bottom, R.drawable.settings_data, getString(R.string.SettingsData), getString(R.string.SettingsDataInfo), uz.aloj.AloJApp.cachedStorage >= 0 ? uz.aloj.AloJApp.formatBytes(uz.aloj.AloJApp.cachedStorage) : null));
+         items.add(SettingCell.Factory.of(7, IconBackgroundColors.BLUE_ALT.top, IconBackgroundColors.BLUE_ALT.bottom, R.drawable.settings_folders, getString(R.string.SettingsFolders), getString(R.string.SettingsFoldersInfo)));
+         items.add(SettingCell.Factory.of(8, IconBackgroundColors.CYAN.top, IconBackgroundColors.CYAN.bottom, R.drawable.settings_devices, getString(R.string.SettingsDevices), getString(R.string.SettingsDevicesInfo)));
+         items.add(SettingCell.Factory.of(9, IconBackgroundColors.ORANGE_DEEP.top, IconBackgroundColors.ORANGE_DEEP.bottom, R.drawable.settings_power, getString(R.string.SettingsPowerSaving), getString(R.string.SettingsPowerSavingInfo)));
+@@ -812,26 +832,29 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              items.add(UItem.asShadow(null));
          }
  
@@ -11443,7 +11522,7 @@ index e2b917b..96425b8 100644
          }
          if (items.get(items.size() - 1).viewType != UniversalAdapter.VIEW_TYPE_SHADOW)
              items.add(UItem.asShadow(null));
-@@ -878,6 +907,52 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -878,6 +901,52 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
      }
  
      private void onClick(UItem item, View view, int position, float x, float y) {
@@ -11537,10 +11616,10 @@ index 529eb5c..7472988 100644
  
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJApp.java b/TMessagesProj/src/main/java/uz/aloj/AloJApp.java
 new file mode 100644
-index 0000000..a367075
+index 0000000..eb894f0
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/AloJApp.java
-@@ -0,0 +1,231 @@
+@@ -0,0 +1,227 @@
 +package uz.aloj;
 +
 +import static org.telegram.messenger.AndroidUtilities.dp;
@@ -11747,24 +11826,20 @@ index 0000000..a367075
 +                AlertDialog.Builder b = new AlertDialog.Builder(a);
 +                b.setTitle("✨ AloJ " + v + L.t(" — yangiliklar", " — что нового"));
 +                b.setMessage(L.t(
-+                        "• Yangi pastki panel: Chatlar · Lenta · Bozor · Qo'ng'iroqlar · Men\n" +
-+                        "• Lenta: kanallaringiz postlari bitta tasmada, videolar va jonli efirlar\n" +
-+                        "• 🔴 Jonli efir — har kim efirga chiqa oladi\n" +
-+                        "• Chatda ✨: shablonlar, ⭐ muhim xabarlar, 🔔 eslatma, 🎮 XO, \"Siz va u\" statistikasi\n" +
-+                        "• Arvoh rejimi endi o'qiganingizni ham yashiradi\n" +
-+                        "• Profil: \"Siz va u\", ijtimoiy havolalar, shaxsiy eslatma, Bozor e'lonlari\n" +
-+                        "• Sozlamalar: tezkor tugmalar, xavfsizlik tekshiruvi, ⏱ Vaqtim, Uyqu va Fokus\n" +
-+                        "• Chatlar tepasida: ob-havo, dollar kursi, namoz vaqti\n" +
-+                        "• Chet tilidagi xabarlar ostida avtomatik tarjima, narxlar ostida so'mdagi qiymati\n" +
-+                        "• 🎙 Ovoz effektlari, 🗑 o'chirilgan va ✏️ tahrirlangan xabarlar saqlanadi\n" +
-+                        "• 🖐 Masofaviy yordam — telefonni masofadan boshqarish\n" +
-+                        "• 👨‍👩‍👧 Oila rejimi, ilova ikonkasini almashtirish, kanal profili",
-+                        "• Новая нижняя панель: Чаты · Лента · Базар · Звонки · Я\n" +
-+                        "• Лента: посты каналов, видео и прямые эфиры\n" +
-+                        "• 🔴 Прямой эфир — может каждый\n" +
-+                        "• ✨ в чате: шаблоны, ⭐ важное, 🔔 напоминания, 🎮 XO, статистика\n" +
-+                        "• Режим «призрак» скрывает и прочтение\n" +
-+                        "• Профиль и настройки обновлены"));
++                        "• Chap tepadagi ☰ yoki chatlar ro'yxatini o'ngga surish — AloJ menyusi\n" +
++                        "• Lenta: videolar TikTok kabi — pastga surib keyingisini ko'ring, ❤️ bosing\n" +
++                        "• Lentada ko'rgan postlaringiz kanalda ham o'qilgan bo'ladi\n" +
++                        "• Profil va sozlamalar tozalandi — takroriy tugmalar olib tashlandi\n" +
++                        "• Barcha AloJ funksiyalari bitta joyda: Sozlamalar → AloJ imkoniyatlari\n" +
++                        "• Chat ✨ menyusi soddalashtirildi\n" +
++                        "• Bozor qayta ishga tushdi",
++                        "• ☰ слева или свайп вправо по списку чатов — меню AloJ\n" +
++                        "• Лента: видео как в TikTok — листайте вниз, ставьте ❤️\n" +
++                        "• Посты, просмотренные в Ленте, отмечаются прочитанными в канале\n" +
++                        "• Профиль и настройки без дублей\n" +
++                        "• Все функции AloJ: Настройки → Возможности AloJ\n" +
++                        "• Меню ✨ в чате стало проще\n" +
++                        "• Базар снова работает"));
 +                b.setPositiveButton(L.t("Zo'r!", "Отлично!"), null);
 +                b.show();
 +            } catch (Throwable ignore) {
@@ -12677,10 +12752,10 @@ index 0000000..978bbff
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJChatSheet.java b/TMessagesProj/src/main/java/uz/aloj/AloJChatSheet.java
 new file mode 100644
-index 0000000..3fcb246
+index 0000000..6ec7596
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/AloJChatSheet.java
-@@ -0,0 +1,587 @@
+@@ -0,0 +1,584 @@
 +package uz.aloj;
 +
 +import static org.telegram.messenger.AndroidUtilities.dp;
@@ -12752,25 +12827,22 @@ index 0000000..3fcb246
 +        final ArrayList<Integer> acts = new ArrayList<>();
 +        items.add(mode == null ? L.t("Tarjima rejimi: o'chiq (yoqish)", "Режим перевода: выкл (включить)") : L.t("Tarjima rejimi: ", "Режим перевода: ") + langName(mode) + L.t(" (o'chirish)", " (выключить)")); icons.add(R.drawable.msg_translate); acts.add(0);
 +        final boolean atr = AloJAuto.autoTranslate(f.getDialogId());
-+        items.add(atr ? L.t("🌐 Kelganlarni avto-tarjima: YONIQ (o'chirish)", "🌐 Автоперевод входящих: ВКЛ (выключить)") : L.t("🌐 Kelganlarni avto-tarjima qilish", "🌐 Автоперевод входящих")); icons.add(R.drawable.msg_translate); acts.add(15);
-+        items.add(L.t("⚡ Tayyor javoblar (shablonlar)", "⚡ Быстрые ответы")); icons.add(R.drawable.msg_edit); acts.add(10);
-+        items.add(L.t("🎙 Ovoz effekti: ", "🎙 Эффект голоса: ") + AloJVoiceFx.name(AloJVoiceFx.get())); icons.add(R.drawable.input_mic); acts.add(16);
-+        items.add(L.t("🗑 O'chirilgan xabarlar", "🗑 Удалённые сообщения")); icons.add(R.drawable.msg_delete); acts.add(17);
-+        items.add(L.t("⭐ Muhim xabarlar", "⭐ Важные сообщения")); icons.add(R.drawable.msg_fave); acts.add(11);
++        items.add(atr ? L.t("Kelganlarni avto-tarjima: YONIQ (o'chirish)", "Автоперевод входящих: ВКЛ (выключить)") : L.t("Kelganlarni avto-tarjima qilish", "Автоперевод входящих")); icons.add(R.drawable.msg_translate); acts.add(15);
++        items.add(L.t("Tayyor javoblar (shablonlar)", "Быстрые ответы")); icons.add(R.drawable.msg_edit); acts.add(10);
++        items.add(L.t("Ovoz effekti: ", "Эффект голоса: ") + AloJVoiceFx.name(AloJVoiceFx.get())); icons.add(R.drawable.input_mic); acts.add(16);
++        items.add(L.t("O'chirilgan xabarlar", "Удалённые сообщения")); icons.add(R.drawable.msg_delete); acts.add(17);
++        items.add(L.t("Muhim xabarlar", "Важные сообщения")); icons.add(R.drawable.msg_fave); acts.add(11);
 +        final boolean selfChat = f.getDialogId() == org.telegram.messenger.UserConfig.getInstance(f.getCurrentAccount()).getClientUserId();
 +        if (!selfChat) {
-+            items.add(L.t("🎮 XO o'yini", "🎮 Игра XO")); icons.add(R.drawable.msg_emoji_activities); acts.add(12);
-+            items.add(L.t("📈 Siz va u — statistika", "📈 Вы и собеседник — статистика")); icons.add(R.drawable.msg_stats); acts.add(13);
++            items.add(L.t("XO o'yini", "Игра XO")); icons.add(R.drawable.msg_emoji_activities); acts.add(12);
++            items.add(L.t("Siz va u — statistika", "Вы и собеседник — статистика")); icons.add(R.drawable.msg_stats); acts.add(13);
 +        }
-+        if (canLive) { items.add(L.t("🔴 Jonli efirga chiqish", "🔴 Начать прямой эфир")); icons.add(R.drawable.msg_voicechat); acts.add(14); }
-+        items.add(L.t("Tarjima qilib yuborish (yozgan matnim)", "Перевести мой текст перед отправкой")); icons.add(R.drawable.msg_translate); acts.add(1);
++        if (canLive) { items.add(L.t("Jonli efirga chiqish", "Начать прямой эфир")); icons.add(R.drawable.msg_voicechat); acts.add(14); }
 +        items.add(L.t("Ovoz bilan yozish", "Голосовой ввод")); icons.add(R.drawable.input_mic); acts.add(2);
 +        items.add(L.t("Lotin ↔ Kirill (yozgan matnim)", "Латиница ↔ кириллица (мой текст)")); icons.add(R.drawable.msg_text_outlined); acts.add(3);
 +        items.add(L.t("Valyuta kalkulyatori", "Калькулятор валют")); icons.add(R.drawable.msg_payment_card); acts.add(4);
 +        items.add(ghost ? L.t("Arvoh rejimi: YONIQ (o'chirish)", "Режим «призрак»: ВКЛ (выключить)") : L.t("Arvoh rejimi: o'chiq (yoqish)", "Режим «призрак»: выкл (включить)")); icons.add(R.drawable.msg_secret); acts.add(5);
 +        items.add(L.t("Chatni firibgarlikka tekshirish", "Проверить чат на мошенничество")); icons.add(R.drawable.msg_report); acts.add(6);
-+        items.add(L.t("Masofaviy yordam (ekranni ko'rsatish)", "Удалённая помощь (показ экрана)")); icons.add(R.drawable.msg_videocall); acts.add(7);
-+        items.add(L.t("Barcha AloJ sozlamalari", "Все настройки AloJ")); icons.add(R.drawable.msg_settings_old); acts.add(8);
 +        int[] ic = new int[icons.size()];
 +        for (int i = 0; i < ic.length; i++) ic[i] = icons.get(i);
 +        BottomSheet.Builder b = new BottomSheet.Builder(a, false, f.getResourceProvider());
@@ -14459,10 +14531,10 @@ index 0000000..4be038c
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJLentaActivity.java b/TMessagesProj/src/main/java/uz/aloj/AloJLentaActivity.java
 new file mode 100644
-index 0000000..4bba0b7
+index 0000000..d348c02
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/AloJLentaActivity.java
-@@ -0,0 +1,508 @@
+@@ -0,0 +1,539 @@
 +package uz.aloj;
 +
 +import static org.telegram.messenger.AndroidUtilities.dp;
@@ -14726,7 +14798,18 @@ index 0000000..4bba0b7
 +    }
 +
 +    private void openPost(MessageObject m) {
-+        if (isVideo(m) || m.isPhoto()) {
++        if (isVideo(m)) {
++            ArrayList<MessageObject> vids = new ArrayList<>();
++            int index = 0;
++            for (MessageObject mo : posts) {
++                if (!isVideo(mo)) continue;
++                if (mo == m) index = vids.size();
++                vids.add(mo);
++            }
++            presentFragment(new AloJReelsActivity(vids, index));
++            return;
++        }
++        if (m.isPhoto()) {
 +            ArrayList<MessageObject> media = new ArrayList<>();
 +            int index = 0;
 +            for (Object o : rows) {
@@ -14871,7 +14954,8 @@ index 0000000..4bba0b7
 +
 +    private class PostCell extends LinearLayout {
 +        final BackupImageView avatar;
-+        final TextView name, time, body, stats;
++        final TextView name, time, body, stats, like;
++        boolean liked;
 +        final FrameLayout mediaBox;
 +        final BackupImageView media;
 +        final ImageView play;
@@ -14921,11 +15005,20 @@ index 0000000..4bba0b7
 +            body.setPadding(dp(12), dp(8), dp(12), 0);
 +            addView(body, new LayoutParams(-1, -2));
 +
++            LinearLayout foot = new LinearLayout(ctx);
++            foot.setGravity(Gravity.CENTER_VERTICAL);
++            like = new TextView(ctx);
++            like.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
++            like.setTypeface(AndroidUtilities.bold());
++            like.setTextColor(text());
++            like.setPadding(dp(12), dp(8), dp(12), dp(12));
++            foot.addView(like, new LayoutParams(-2, -2));
 +            stats = new TextView(ctx);
 +            stats.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
 +            stats.setTextColor(gray());
-+            stats.setPadding(dp(12), dp(8), dp(12), dp(12));
-+            addView(stats, new LayoutParams(-1, -2));
++            stats.setPadding(dp(4), dp(8), dp(12), dp(12));
++            foot.addView(stats, new LayoutParams(0, -2, 1f));
++            addView(foot, new LayoutParams(-1, -2));
 +        }
 +
 +        void bind(MessageObject m) {
@@ -14957,9 +15050,19 @@ index 0000000..4bba0b7
 +            }
 +            int comments = m.messageOwner.replies != null ? m.messageOwner.replies.replies : 0;
 +            StringBuilder sb = new StringBuilder();
-+            sb.append("❤️ ").append(LocaleController.formatShortNumber(reactions, null));
-+            if (comments > 0) sb.append("   💬 ").append(LocaleController.formatShortNumber(comments, null));
-+            if (m.messageOwner.views > 0) sb.append("   👁 ").append(LocaleController.formatShortNumber(m.messageOwner.views, null));
++            liked = false;
++            final int rc0 = reactions;
++            like.setText("🤍 " + LocaleController.formatShortNumber(reactions, null));
++            like.setOnClickListener(v -> {
++                if (liked) return;
++                liked = true;
++                AloJLentaSeen.like(currentAccount, m);
++                like.setText("❤️ " + LocaleController.formatShortNumber(rc0 + 1, null));
++                like.animate().scaleX(1.25f).scaleY(1.25f).setDuration(110).withEndAction(() -> like.animate().scaleX(1f).scaleY(1f).setDuration(110).start()).start();
++            });
++            AloJLentaSeen.seen(currentAccount, m);
++            if (comments > 0) sb.append("💬 ").append(LocaleController.formatShortNumber(comments, null));
++            if (m.messageOwner.views > 0) sb.append(sb.length() > 0 ? "   👁 " : "👁 ").append(LocaleController.formatShortNumber(m.messageOwner.views, null));
 +            sb.append(L.t("   ·  kanalga o'tish ›", "   ·  в канал ›"));
 +            stats.setText(sb);
 +            mediaBox.setOnClickListener(v -> openPost(m));
@@ -14968,6 +15071,119 @@ index 0000000..4bba0b7
 +            RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(-1, -2);
 +            lp.bottomMargin = dp(10);
 +            setLayoutParams(lp);
++        }
++    }
++}
+diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJLentaSeen.java b/TMessagesProj/src/main/java/uz/aloj/AloJLentaSeen.java
+new file mode 100644
+index 0000000..d1f9b75
+--- /dev/null
++++ b/TMessagesProj/src/main/java/uz/aloj/AloJLentaSeen.java
+@@ -0,0 +1,107 @@
++package uz.aloj;
++
++import android.util.LongSparseArray;
++
++import org.telegram.messenger.AndroidUtilities;
++import org.telegram.messenger.MessageObject;
++import org.telegram.messenger.MessagesController;
++import org.telegram.tgnet.ConnectionsManager;
++import org.telegram.tgnet.TLRPC;
++
++import java.util.ArrayList;
++
++/**
++ * AloJ: a post seen in Lenta counts as read in its channel (unread badge goes down) and adds a view,
++ * exactly as if it was opened in the channel. Likes from Lenta are real ❤ reactions.
++ */
++public final class AloJLentaSeen {
++    private AloJLentaSeen() {}
++
++    private static final LongSparseArray<int[]> pending = new LongSparseArray<>(); // did -> {maxId, maxDate, count}
++    private static final LongSparseArray<ArrayList<Integer>> views = new LongSparseArray<>();
++    private static int pendingAccount;
++    private static boolean scheduled;
++
++    public static void seen(int acc, MessageObject m) {
++        if (m == null || m.getId() <= 0) return;
++        long did = m.getDialogId();
++        if (did >= 0) return;
++        pendingAccount = acc;
++        int[] p = pending.get(did);
++        if (p == null) {
++            p = new int[]{0, 0, 0};
++            pending.put(did, p);
++        }
++        if (m.getId() > p[0]) {
++            p[0] = m.getId();
++            p[1] = m.messageOwner.date;
++        }
++        p[2]++;
++        ArrayList<Integer> v = views.get(did);
++        if (v == null) {
++            v = new ArrayList<>();
++            views.put(did, v);
++        }
++        if (!v.contains(m.getId())) v.add(m.getId());
++        if (!scheduled) {
++            scheduled = true;
++            AndroidUtilities.runOnUIThread(AloJLentaSeen::flush, 1500);
++        }
++    }
++
++    private static void flush() {
++        scheduled = false;
++        int acc = pendingAccount;
++        MessagesController mc = MessagesController.getInstance(acc);
++        for (int i = 0; i < pending.size(); i++) {
++            long did = pending.keyAt(i);
++            int[] p = pending.valueAt(i);
++            try {
++                Integer already = mc.dialogs_read_inbox_max.get(did);
++                if (already == null || already < p[0]) {
++                    mc.markDialogAsRead(did, p[0], p[0], p[1], false, 0, Math.max(1, p[2]), true, 0);
++                }
++            } catch (Throwable ignore) {
++            }
++        }
++        pending.clear();
++        for (int i = 0; i < views.size(); i++) {
++            long did = views.keyAt(i);
++            ArrayList<Integer> ids = views.valueAt(i);
++            try {
++                TLRPC.TL_messages_getMessagesViews req = new TLRPC.TL_messages_getMessagesViews();
++                req.peer = mc.getInputPeer(did);
++                req.id.addAll(ids);
++                req.increment = true;
++                ConnectionsManager.getInstance(acc).sendRequest(req, (r, e) -> {});
++            } catch (Throwable ignore) {
++            }
++        }
++        views.clear();
++    }
++
++    public static int reactions(MessageObject m) {
++        int n = 0;
++        if (m.messageOwner.reactions != null && m.messageOwner.reactions.results != null) {
++            for (TLRPC.ReactionCount rc : m.messageOwner.reactions.results) n += rc.count;
++        }
++        return n;
++    }
++
++    public static void like(int acc, MessageObject m) {
++        try {
++            TLRPC.TL_messages_sendReaction req = new TLRPC.TL_messages_sendReaction();
++            req.peer = MessagesController.getInstance(acc).getInputPeer(m.getDialogId());
++            req.msg_id = m.getId();
++            TLRPC.TL_reactionEmoji r = new TLRPC.TL_reactionEmoji();
++            r.emoticon = "❤";
++            req.reaction.add(r);
++            req.flags |= 1;
++            req.add_to_recent = true;
++            ConnectionsManager.getInstance(acc).sendRequest(req, (res, err) -> {
++                if (res instanceof TLRPC.Updates) MessagesController.getInstance(acc).processUpdates((TLRPC.Updates) res, false);
++            });
++        } catch (Throwable ignore) {
 +        }
 +    }
 +}
@@ -15130,10 +15346,10 @@ index 0000000..2d16457
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJProfileCard.java b/TMessagesProj/src/main/java/uz/aloj/AloJProfileCard.java
 new file mode 100644
-index 0000000..e08ad50
+index 0000000..def8db4
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/AloJProfileCard.java
-@@ -0,0 +1,652 @@
+@@ -0,0 +1,631 @@
 +package uz.aloj;
 +
 +import static org.telegram.messenger.AndroidUtilities.dp;
@@ -15281,19 +15497,13 @@ index 0000000..e08ad50
 +
 +        LinearLayout btns = new LinearLayout(getContext());
 +        btns.setOrientation(HORIZONTAL);
-+        addBtn(btns, R.drawable.msg_message, channel ? L.t("Ochish", "Открыть") : L.t("Chat", "Чат"), false, () -> AloJChatPlus.openMessage(fragment, -chatId, 0));
 +        addBtn(btns, R.drawable.msg_share, L.t("Ulashish", "Поделиться"), false, () -> shareChat(chat));
 +        if (chat.call_active) {
 +            addBtn(btns, R.drawable.msg_voicechat, L.t("🔴 Jonli", "🔴 Эфир"), true, () -> AloJChatPlus.openMessage(fragment, -chatId, 0));
 +        } else if (AloJLive.canStartIn(chat)) {
 +            addBtn(btns, R.drawable.msg_voicechat, L.t("Efir", "Эфир"), true, () -> AloJLive.start(fragment, chat));
 +        }
-+        boolean muted = MessagesController.getInstance(acc).isDialogMuted(-chatId, 0);
-+        addBtn(btns, muted ? R.drawable.msg_unmute : R.drawable.msg_mute, muted ? L.t("Ovozli", "Со звуком") : L.t("Ovozsiz", "Без звука"), false, () -> {
-+            boolean m = MessagesController.getInstance(acc).isDialogMuted(-chatId, 0);
-+            NotificationsController.getInstance(acc).muteDialog(-chatId, 0, !m);
-+            rebuildChat();
-+        });
++        addBtn(btns, R.drawable.msg_fave, L.t("Lentada", "В ленте"), false, () -> fragment.presentFragment(new AloJLentaActivity()));
 +        LayoutParams blp = new LayoutParams(-1, -2);
 +        blp.topMargin = dp(10);
 +        addView(btns, blp);
@@ -15424,29 +15634,14 @@ index 0000000..e08ad50
 +        LinearLayout btns = new LinearLayout(getContext());
 +        btns.setOrientation(HORIZONTAL);
 +        if (self) {
-+            addBtn(btns, R.drawable.msg_edit, L.t("Tahrirlash", "Изменить"), false, () -> fragment.presentFragment(new org.telegram.ui.UserInfoActivity()));
-+            addBtn(btns, R.drawable.msg_qrcode, "QR", false, () -> AloJQrCard.show(fragment, userId));
++            addBtn(btns, R.drawable.msg_qrcode, L.t("QR kod", "QR-код"), false, () -> AloJQrCard.show(fragment, userId));
 +            addBtn(btns, R.drawable.msg_share, L.t("Ulashish", "Поделиться"), false, this::shareProfile);
-+            addBtn(btns, R.drawable.msg_settings_old, L.t("Sozlama", "Настройки"), false, () -> fragment.presentFragment(new org.telegram.ui.SettingsActivity()));
 +            addBtn(btns, R.drawable.msg_theme, L.t("Dizayn", "Дизайн"), true, () -> AloJDesign.showSettings(fragment));
 +        } else {
-+            boolean bot = user.bot;
-+            addBtn(btns, R.drawable.msg_message, L.t("Xabar", "Сообщение"), false, this::openChat);
-+            if (!bot) {
-+                addBtn(btns, R.drawable.msg_calls, L.t("Qo'ng'iroq", "Звонок"), false, () -> call(user, false));
-+                addBtn(btns, R.drawable.msg_videocall, "Video", false, () -> call(user, true));
-+            }
++            addBtn(btns, R.drawable.msg_qrcode, L.t("QR kod", "QR-код"), false, () -> AloJQrCard.show(fragment, userId));
 +            addBtn(btns, R.drawable.msg_share, L.t("Ulashish", "Поделиться"), false, this::shareProfile);
 +            if (seller) {
 +                addBtn(btns, R.drawable.aloj_tab_bozor, L.t("Bozor", "Базар"), true, this::scrollHint);
-+            } else {
-+                boolean muted = MessagesController.getInstance(fragment.getCurrentAccount()).isDialogMuted(userId, 0);
-+                addBtn(btns, muted ? R.drawable.msg_unmute : R.drawable.msg_mute, muted ? L.t("Ovozli", "Со звуком") : L.t("Ovozsiz", "Без звука"), true, () -> {
-+                    boolean m = MessagesController.getInstance(fragment.getCurrentAccount()).isDialogMuted(userId, 0);
-+                    NotificationsController.getInstance(fragment.getCurrentAccount()).muteDialog(userId, 0, !m);
-+                    toast(!m ? L.t("Bildirishnomalar o'chirildi", "Уведомления выключены") : L.t("Bildirishnomalar yoqildi", "Уведомления включены"));
-+                    rebuild();
-+                });
 +            }
 +        }
 +        LayoutParams blp = new LayoutParams(-1, -2);
@@ -16082,6 +16277,386 @@ index 0000000..253e146
 +            out.append(s.charAt(i));
 +        }
 +        return (r < 0 ? "-" : "") + out + uz.aloj.L.t(" so'm", " сум");
++    }
++}
+diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJReelsActivity.java b/TMessagesProj/src/main/java/uz/aloj/AloJReelsActivity.java
+new file mode 100644
+index 0000000..3223ca2
+--- /dev/null
++++ b/TMessagesProj/src/main/java/uz/aloj/AloJReelsActivity.java
+@@ -0,0 +1,374 @@
++package uz.aloj;
++
++import static org.telegram.messenger.AndroidUtilities.dp;
++
++import android.content.Context;
++import android.graphics.SurfaceTexture;
++import android.graphics.drawable.GradientDrawable;
++import android.net.Uri;
++import android.text.TextUtils;
++import android.util.TypedValue;
++import android.view.Gravity;
++import android.view.TextureView;
++import android.view.View;
++import android.view.ViewGroup;
++import android.widget.FrameLayout;
++import android.widget.ImageView;
++import android.widget.LinearLayout;
++import android.widget.TextView;
++
++import androidx.annotation.NonNull;
++import androidx.recyclerview.widget.LinearLayoutManager;
++import androidx.recyclerview.widget.PagerSnapHelper;
++import androidx.recyclerview.widget.RecyclerView;
++
++import org.telegram.messenger.AndroidUtilities;
++import org.telegram.messenger.FileLoader;
++import org.telegram.messenger.FileStreamLoadOperation;
++import org.telegram.messenger.ImageLocation;
++import org.telegram.messenger.LocaleController;
++import org.telegram.messenger.MessageObject;
++import org.telegram.messenger.R;
++import org.telegram.tgnet.TLRPC;
++import org.telegram.ui.ActionBar.BaseFragment;
++import org.telegram.ui.Components.AvatarDrawable;
++import org.telegram.ui.Components.BackupImageView;
++import org.telegram.ui.Components.LayoutHelper;
++import org.telegram.ui.Components.ShareAlert;
++import org.telegram.ui.Components.VideoPlayer;
++
++import java.util.ArrayList;
++
++/** AloJ Reels: full-screen vertical video feed from the user's channels. Swipe up/down — next/previous video. */
++public class AloJReelsActivity extends BaseFragment {
++
++    private final ArrayList<MessageObject> videos;
++    private final int startIndex;
++    private RecyclerView list;
++    private LinearLayoutManager lm;
++    private VideoPlayer player;
++    private int current = -1;
++    private boolean muted;
++    private Page currentPage;
++
++    public AloJReelsActivity(ArrayList<MessageObject> videos, int startIndex) {
++        this.videos = new ArrayList<>(videos);
++        this.startIndex = Math.max(0, Math.min(startIndex, videos.size() - 1));
++    }
++
++    @Override
++    public boolean isLightStatusBar() {
++        return false;
++    }
++
++    @Override
++    public View createView(Context context) {
++        actionBar.setVisibility(View.GONE);
++        actionBar.setAddToContainer(false);
++        FrameLayout root = new FrameLayout(context);
++        root.setBackgroundColor(0xFF000000);
++
++        list = new RecyclerView(context);
++        lm = new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false);
++        list.setLayoutManager(lm);
++        list.setItemAnimator(null);
++        new PagerSnapHelper().attachToRecyclerView(list);
++        list.setAdapter(new RecyclerView.Adapter<RecyclerView.ViewHolder>() {
++            @NonNull
++            @Override
++            public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
++                Page p = new Page(parent.getContext());
++                p.setLayoutParams(new RecyclerView.LayoutParams(-1, parent.getMeasuredHeight() > 0 ? parent.getMeasuredHeight() : -1));
++                return new RecyclerView.ViewHolder(p) {};
++            }
++
++            @Override
++            public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
++                Page p = (Page) holder.itemView;
++                ViewGroup.LayoutParams lp = p.getLayoutParams();
++                if (list.getMeasuredHeight() > 0 && lp.height != list.getMeasuredHeight()) {
++                    lp.height = list.getMeasuredHeight();
++                    p.setLayoutParams(lp);
++                }
++                p.bind(videos.get(position), position);
++            }
++
++            @Override
++            public int getItemCount() {
++                return videos.size();
++            }
++        });
++        list.addOnScrollListener(new RecyclerView.OnScrollListener() {
++            @Override
++            public void onScrollStateChanged(@NonNull RecyclerView rv, int newState) {
++                if (newState == RecyclerView.SCROLL_STATE_IDLE) settle();
++            }
++        });
++        root.addView(list, LayoutHelper.createFrame(-1, -1));
++
++        ImageView back = new ImageView(context);
++        back.setImageResource(R.drawable.ic_ab_back);
++        back.setColorFilter(0xFFFFFFFF);
++        back.setScaleType(ImageView.ScaleType.CENTER);
++        back.setOnClickListener(v -> finishFragment());
++        root.addView(back, LayoutHelper.createFrame(48, 48, Gravity.TOP | Gravity.LEFT, 4, 4 + AndroidUtilities.statusBarHeight / AndroidUtilities.density, 0, 0));
++
++        TextView title = new TextView(context);
++        title.setText(L.t("Videolar", "Видео"));
++        title.setTextColor(0xFFFFFFFF);
++        title.setTypeface(AndroidUtilities.bold());
++        title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18);
++        title.setShadowLayer(dp(3), 0, 0, 0x88000000);
++        root.addView(title, LayoutHelper.createFrame(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, 16 + AndroidUtilities.statusBarHeight / AndroidUtilities.density, 0, 0));
++
++        fragmentView = root;
++        list.post(() -> {
++            list.getAdapter().notifyDataSetChanged();
++            lm.scrollToPositionWithOffset(startIndex, 0);
++            list.post(this::settle);
++        });
++        return fragmentView;
++    }
++
++    private void settle() {
++        int pos = lm.findFirstCompletelyVisibleItemPosition();
++        if (pos == RecyclerView.NO_POSITION) pos = lm.findFirstVisibleItemPosition();
++        if (pos == RecyclerView.NO_POSITION || pos == current) return;
++        RecyclerView.ViewHolder h = list.findViewHolderForAdapterPosition(pos);
++        if (h == null || !(h.itemView instanceof Page)) return;
++        current = pos;
++        playOn((Page) h.itemView, videos.get(pos));
++        AloJLentaSeen.seen(currentAccount, videos.get(pos));
++    }
++
++    private void playOn(Page page, MessageObject m) {
++        releasePlayer();
++        currentPage = page;
++        TLRPC.Document doc = m.getDocument();
++        if (doc == null) return;
++        Uri uri = FileStreamLoadOperation.prepareUri(currentAccount, doc, m);
++        if (uri == null) return;
++        player = new VideoPlayer();
++        player.setTextureView(page.texture);
++        player.setDelegate(new VideoPlayer.VideoPlayerDelegate() {
++            @Override
++            public void onStateChanged(boolean playWhenReady, int playbackState) {
++            }
++
++            @Override
++            public void onError(VideoPlayer p, Exception e) {
++            }
++
++            @Override
++            public void onVideoSizeChanged(int width, int height, int unappliedRotationDegrees, float ratio) {
++                page.fit(width, height, unappliedRotationDegrees);
++            }
++
++            @Override
++            public void onRenderedFirstFrame() {
++                page.thumb.animate().alpha(0f).setDuration(150).start();
++            }
++
++            @Override
++            public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
++            }
++
++            @Override
++            public boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
++                return false;
++            }
++        });
++        player.setLooping(true);
++        player.setMute(muted);
++        player.preparePlayer(uri, "other");
++        player.setPlayWhenReady(true);
++        page.paused.setVisibility(View.GONE);
++    }
++
++    private void releasePlayer() {
++        if (player != null) {
++            try {
++                player.releasePlayer(true);
++            } catch (Throwable ignore) {
++            }
++            player = null;
++        }
++        if (currentPage != null) currentPage.thumb.setAlpha(1f);
++    }
++
++    private void togglePause(Page p) {
++        if (player == null || p != currentPage) return;
++        if (player.isPlaying()) {
++            player.pause();
++            p.paused.setVisibility(View.VISIBLE);
++        } else {
++            player.play();
++            p.paused.setVisibility(View.GONE);
++        }
++    }
++
++    @Override
++    public void onPause() {
++        super.onPause();
++        if (player != null) player.pause();
++    }
++
++    @Override
++    public void onResume() {
++        super.onResume();
++        if (player != null && currentPage != null && currentPage.paused.getVisibility() != View.VISIBLE) player.play();
++    }
++
++    @Override
++    public void onFragmentDestroy() {
++        super.onFragmentDestroy();
++        releasePlayer();
++    }
++
++    private static TextView sideButton(Context ctx, String emoji) {
++        TextView t = new TextView(ctx);
++        t.setText(emoji);
++        t.setGravity(Gravity.CENTER);
++        t.setTextColor(0xFFFFFFFF);
++        t.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
++        t.setTypeface(AndroidUtilities.bold());
++        t.setShadowLayer(dp(3), 0, 0, 0xAA000000);
++        t.setPadding(0, dp(8), 0, dp(8));
++        return t;
++    }
++
++    private class Page extends FrameLayout {
++        final BackupImageView thumb;
++        final TextureView texture;
++        final ImageView paused;
++        final BackupImageView avatar;
++        final TextView name, caption, like, comment, share, mute;
++        boolean liked;
++
++        Page(Context ctx) {
++            super(ctx);
++            setBackgroundColor(0xFF000000);
++            texture = new TextureView(ctx);
++            addView(texture, new LayoutParams(-1, -1, Gravity.CENTER));
++            thumb = new BackupImageView(ctx);
++            addView(thumb, new LayoutParams(-1, -1, Gravity.CENTER));
++
++            View shade = new View(ctx);
++            shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{0xCC000000, 0x00000000}));
++            addView(shade, new LayoutParams(-1, dp(260), Gravity.BOTTOM));
++
++            paused = new ImageView(ctx);
++            paused.setImageResource(R.drawable.play_mini_video);
++            paused.setScaleType(ImageView.ScaleType.CENTER);
++            GradientDrawable pg = new GradientDrawable();
++            pg.setShape(GradientDrawable.OVAL);
++            pg.setColor(0x88000000);
++            paused.setBackground(pg);
++            paused.setVisibility(GONE);
++            addView(paused, new LayoutParams(dp(72), dp(72), Gravity.CENTER));
++
++            LinearLayout info = new LinearLayout(ctx);
++            info.setOrientation(LinearLayout.VERTICAL);
++            info.setPadding(dp(14), 0, dp(80), dp(28) + AndroidUtilities.navigationBarHeight);
++            LinearLayout head = new LinearLayout(ctx);
++            head.setGravity(Gravity.CENTER_VERTICAL);
++            avatar = new BackupImageView(ctx);
++            avatar.setRoundRadius(dp(18));
++            head.addView(avatar, new LinearLayout.LayoutParams(dp(36), dp(36)));
++            name = new TextView(ctx);
++            name.setTextColor(0xFFFFFFFF);
++            name.setTypeface(AndroidUtilities.bold());
++            name.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15);
++            name.setSingleLine(true);
++            name.setEllipsize(TextUtils.TruncateAt.END);
++            name.setPadding(dp(10), 0, 0, 0);
++            head.addView(name, new LinearLayout.LayoutParams(-2, -2));
++            info.addView(head);
++            caption = new TextView(ctx);
++            caption.setTextColor(0xEEFFFFFF);
++            caption.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
++            caption.setMaxLines(3);
++            caption.setEllipsize(TextUtils.TruncateAt.END);
++            caption.setPadding(0, dp(8), 0, 0);
++            info.addView(caption);
++            addView(info, new LayoutParams(-1, -2, Gravity.BOTTOM));
++
++            LinearLayout side = new LinearLayout(ctx);
++            side.setOrientation(LinearLayout.VERTICAL);
++            side.setGravity(Gravity.CENTER_HORIZONTAL);
++            like = sideButton(ctx, "❤️");
++            comment = sideButton(ctx, "💬");
++            share = sideButton(ctx, "↗️");
++            mute = sideButton(ctx, "🔊");
++            side.addView(like, new LinearLayout.LayoutParams(dp(64), -2));
++            side.addView(comment, new LinearLayout.LayoutParams(dp(64), -2));
++            side.addView(share, new LinearLayout.LayoutParams(dp(64), -2));
++            side.addView(mute, new LinearLayout.LayoutParams(dp(64), -2));
++            LayoutParams slp = new LayoutParams(dp(64), -2, Gravity.BOTTOM | Gravity.RIGHT);
++            slp.rightMargin = dp(6);
++            slp.bottomMargin = dp(40) + AndroidUtilities.navigationBarHeight;
++            addView(side, slp);
++
++            setOnClickListener(v -> togglePause(this));
++        }
++
++        void fit(int w, int h, int rotation) {
++            if (w <= 0 || h <= 0) return;
++            if (rotation == 90 || rotation == 270) { int t = w; w = h; h = t; }
++            int pw = getWidth(), ph = getHeight();
++            if (pw <= 0 || ph <= 0) return;
++            float s = Math.min(pw / (float) w, ph / (float) h);
++            LayoutParams lp = (LayoutParams) texture.getLayoutParams();
++            lp.width = (int) (w * s);
++            lp.height = (int) (h * s);
++            lp.gravity = Gravity.CENTER;
++            texture.setLayoutParams(lp);
++        }
++
++        void bind(MessageObject m, int position) {
++            liked = false;
++            thumb.setAlpha(1f);
++            paused.setVisibility(GONE);
++            TLRPC.Chat c = getMessagesController().getChat(-m.getDialogId());
++            name.setText(c != null ? c.title : "");
++            if (c != null) {
++                AvatarDrawable ad = new AvatarDrawable();
++                ad.setInfo(currentAccount, c);
++                avatar.setForUserOrChat(c, ad);
++            }
++            if (m.photoThumbs != null && !m.photoThumbs.isEmpty()) {
++                TLRPC.PhotoSize big = FileLoader.getClosestPhotoSizeWithSize(m.photoThumbs, 800);
++                TLRPC.PhotoSize small = FileLoader.getClosestPhotoSizeWithSize(m.photoThumbs, 50);
++                thumb.getImageReceiver().setAspectFit(true);
++                thumb.setImage(ImageLocation.getForObject(big, m.photoThumbsObject), null, ImageLocation.getForObject(small, m.photoThumbsObject), "b", null, m);
++            }
++            caption.setText(m.caption == null ? "" : m.caption);
++            caption.setVisibility(TextUtils.isEmpty(m.caption) ? GONE : VISIBLE);
++            int reactions = AloJLentaSeen.reactions(m);
++            like.setText("❤️\n" + LocaleController.formatShortNumber(reactions, null));
++            int comments = m.messageOwner.replies != null ? m.messageOwner.replies.replies : 0;
++            comment.setText("💬\n" + (comments > 0 ? LocaleController.formatShortNumber(comments, null) : L.t("Kanal", "Канал")));
++            share.setText("↗️\n" + L.t("Ulashish", "Поделиться"));
++            mute.setText((muted ? "🔇" : "🔊") + "\n" + L.t("Ovoz", "Звук"));
++            like.setOnClickListener(v -> {
++                if (liked) return;
++                liked = true;
++                AloJLentaSeen.like(currentAccount, m);
++                like.setText("💖\n" + LocaleController.formatShortNumber(reactions + 1, null));
++                like.animate().scaleX(1.3f).scaleY(1.3f).setDuration(120).withEndAction(() -> like.animate().scaleX(1f).scaleY(1f).setDuration(120).start()).start();
++            });
++            comment.setOnClickListener(v -> AloJChatPlus.openMessage(AloJReelsActivity.this, m.getDialogId(), m.getId()));
++            share.setOnClickListener(v -> {
++                try {
++                    showDialog(ShareAlert.createShareAlert(getContext(), m, null, false, null, false));
++                } catch (Throwable ignore) {
++                }
++            });
++            mute.setOnClickListener(v -> {
++                muted = !muted;
++                if (player != null) player.setMute(muted);
++                mute.setText((muted ? "🔇" : "🔊") + "\n" + L.t("Ovoz", "Звук"));
++            });
++        }
 +    }
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJRemote.java b/TMessagesProj/src/main/java/uz/aloj/AloJRemote.java
@@ -82591,7 +83166,7 @@ index 640e841..3e67e3e 100644
    ],
    "configuration_version": "1"
 diff --git a/gradle.properties b/gradle.properties
-index 17bb1dc..e27f87a 100644
+index 17bb1dc..2a4de33 100644
 --- a/gradle.properties
 +++ b/gradle.properties
 @@ -14,13 +14,13 @@
@@ -82600,7 +83175,7 @@ index 17bb1dc..e27f87a 100644
  APP_VERSION_CODE=7303
 -APP_VERSION_NAME=13.2.2
 -APP_PACKAGE=org.telegram.messenger
-+APP_VERSION_NAME=2.0.1
++APP_VERSION_NAME=2.1
 +APP_PACKAGE=uz.aloj.messenger
  IS_PRIVATE=false
  RELEASE_KEY_PASSWORD=android
