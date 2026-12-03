@@ -10770,10 +10770,10 @@ index 0000000..85260d3
 +    }
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
-index f77cbef..90c8b6f 100644
+index f77cbef..f9e0074 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/CallLogActivity.java
-@@ -873,9 +873,58 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+@@ -873,10 +873,62 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
  	private final int ID_CREATE_CALL = 1;
  	private final int ID_SHOW_IN_MAIN_TABS = 2;
  
@@ -10789,6 +10789,7 @@ index f77cbef..90c8b6f 100644
  	private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
  		final boolean hasActiveCalls = !activeGroupCalls.isEmpty();
  		final boolean hasCalls = !calls.isEmpty();
+ 
 +		// AloJ: circles, filters, remote help, weekly stats
 +		ArrayList<TLRPC.User> alojRecent = new ArrayList<>();
 +		java.util.HashMap<Long, Integer> alojPerUser = new java.util.HashMap<>();
@@ -10827,12 +10828,15 @@ index f77cbef..90c8b6f 100644
 +				alojFilter = flt;
 +				if (listView != null) listView.adapter.update(true);
 +			}));
-+			items.add(UItem.asCustom(990301, alojHeaderBox));
++			UItem alojH = UItem.asCustom(990301, alojHeaderBox);
++			alojH.intValue = LayoutHelper.WRAP_CONTENT;
++			items.add(alojH);
++			items.add(UItem.asShadow(null));
 +		}
- 
  		if (hasActiveCalls || hasCalls) {
  			items.add(UItem.asButton(ID_CREATE_CALL, R.drawable.menu_call_create, getString(R.string.GroupCallCreate2)).accent());
-@@ -896,6 +945,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+ 			if (!getUserConfig().showCallsTab) {
+@@ -896,6 +948,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
  		}
  		if (hasCalls) {
  			for (CallLogRow row : calls) {
@@ -10840,14 +10844,16 @@ index f77cbef..90c8b6f 100644
  				items.add(CallCell.Factory.of(row, onCallClick(row)).setChecked(isSelected(row.calls)));
  			}
  			if (!endReached) {
-@@ -904,6 +954,10 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
+@@ -904,6 +957,12 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
  				items.add(UItem.asFlicker(-3, FlickerLoadingView.CALL_LOG_TYPE));
  			}
  		}
 +		if (alojFooterBox == null) alojFooterBox = new android.widget.FrameLayout(getContext());
 +		alojFooterBox.removeAllViews();
 +		alojFooterBox.addView(uz.aloj.AloJCalls.footer(this, alojWeek, alojTop));
-+		items.add(UItem.asCustom(990302, alojFooterBox));
++		UItem alojF = UItem.asCustom(990302, alojFooterBox);
++		alojF.intValue = LayoutHelper.WRAP_CONTENT;
++		items.add(alojF);
  	}
  
  	private View.OnClickListener onCallClick(CallLogRow row) {
@@ -11673,7 +11679,7 @@ index 50bc0a5..b66bff0 100644
              }
              if (lp < 1f) c.restore();
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
-index e2b917b..31cab37 100644
+index e2b917b..c93d864 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java
 @@ -714,6 +714,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
@@ -11687,7 +11693,7 @@ index e2b917b..31cab37 100644
      private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
          if (searchItem.isSearchFieldVisible2()) {
              items.add(UItem.asSpace(ActionBar.getCurrentActionBarHeight()));
-@@ -722,6 +726,49 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -722,6 +726,51 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
          }
  
          items.add(UItem.asCustomShadow(topView, 200 - 12));
@@ -11708,7 +11714,9 @@ index e2b917b..31cab37 100644
 +            wrap.addView(pill, new android.widget.FrameLayout.LayoutParams(-1, dp(44)));
 +            alojSearchPill = wrap;
 +        }
-+        items.add(UItem.asCustomShadow(alojSearchPill));
++        UItem alojPillItem = UItem.asCustomShadow(alojSearchPill);
++        alojPillItem.intValue = LayoutHelper.WRAP_CONTENT;
++        items.add(alojPillItem);
 +        if (alojTiles == null) {
 +            alojTiles = new uz.aloj.AloJSettingsTiles(this);
 +        } else {
@@ -11737,7 +11745,7 @@ index e2b917b..31cab37 100644
  
          accountNumbers.clear();
          for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-@@ -799,7 +846,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -799,7 +848,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
          items.add(SettingCell.Factory.of(2, IconBackgroundColors.ORANGE.top, IconBackgroundColors.ORANGE.bottom, R.drawable.settings_chat, getString(R.string.SettingsChat), getString(R.string.SettingsChatInfo)));
          items.add(SettingCell.Factory.of(3, IconBackgroundColors.GREEN.top, IconBackgroundColors.GREEN.bottom, R.drawable.settings_privacy, getString(R.string.SettingsPrivacySecurity), getString(R.string.SettingsPrivacySecurityInfo)));
          items.add(SettingCell.Factory.of(5, IconBackgroundColors.RED.top, IconBackgroundColors.RED.bottom, R.drawable.settings_sounds, getString(R.string.SettingsNotifications), getString(R.string.SettingsNotificationsInfo)));
@@ -11746,7 +11754,7 @@ index e2b917b..31cab37 100644
          items.add(SettingCell.Factory.of(7, IconBackgroundColors.BLUE_ALT.top, IconBackgroundColors.BLUE_ALT.bottom, R.drawable.settings_folders, getString(R.string.SettingsFolders), getString(R.string.SettingsFoldersInfo)));
          items.add(SettingCell.Factory.of(8, IconBackgroundColors.CYAN.top, IconBackgroundColors.CYAN.bottom, R.drawable.settings_devices, getString(R.string.SettingsDevices), getString(R.string.SettingsDevicesInfo)));
          items.add(SettingCell.Factory.of(9, IconBackgroundColors.ORANGE_DEEP.top, IconBackgroundColors.ORANGE_DEEP.bottom, R.drawable.settings_power, getString(R.string.SettingsPowerSaving), getString(R.string.SettingsPowerSavingInfo)));
-@@ -812,26 +859,29 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -812,26 +861,29 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
              items.add(UItem.asShadow(null));
          }
  
@@ -11795,7 +11803,7 @@ index e2b917b..31cab37 100644
          }
          if (items.get(items.size() - 1).viewType != UniversalAdapter.VIEW_TYPE_SHADOW)
              items.add(UItem.asShadow(null));
-@@ -878,6 +928,64 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
+@@ -878,6 +930,64 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
      }
  
      private void onClick(UItem item, View view, int position, float x, float y) {
@@ -12472,10 +12480,10 @@ index 0000000..509fd02
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJCalls.java b/TMessagesProj/src/main/java/uz/aloj/AloJCalls.java
 new file mode 100644
-index 0000000..f647534
+index 0000000..94d900c
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/AloJCalls.java
-@@ -0,0 +1,173 @@
+@@ -0,0 +1,176 @@
 +package uz.aloj;
 +
 +import static org.telegram.messenger.AndroidUtilities.dp;
@@ -12565,7 +12573,7 @@ index 0000000..f647534
 +        // 2 — filters
 +        LinearLayout chips = new LinearLayout(ctx);
 +        chips.setPadding(dp(14), dp(10), dp(14), dp(6));
-+        String[] names = {L.t("Hammasi", "Все"), L.t("O'tkazib yuborilgan", "Пропущенные") + (missed > 0 ? "  " + missed : ""), "Video"};
++        String[] names = {L.t("Hammasi", "Все"), L.t("O'tkazilgan", "Пропущенные") + (missed > 0 ? "  " + missed : ""), "Video"};
 +        for (int i = 0; i < names.length; i++) {
 +            final int idx = i;
 +            TextView c = new TextView(ctx);
@@ -12589,7 +12597,10 @@ index 0000000..f647534
 +            lp.rightMargin = dp(6);
 +            chips.addView(c, lp);
 +        }
-+        col.addView(chips);
++        HorizontalScrollView chs = new HorizontalScrollView(ctx);
++        chs.setHorizontalScrollBarEnabled(false);
++        chs.addView(chips);
++        col.addView(chs);
 +        return col;
 +    }
 +
@@ -20292,10 +20303,10 @@ index 0000000..f88622e
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/bozor/BozorItemActivity.java b/TMessagesProj/src/main/java/uz/aloj/bozor/BozorItemActivity.java
 new file mode 100644
-index 0000000..dc59944
+index 0000000..cbbe9f0
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/bozor/BozorItemActivity.java
-@@ -0,0 +1,387 @@
+@@ -0,0 +1,388 @@
 +package uz.aloj.bozor;
 +
 +import static org.telegram.messenger.AndroidUtilities.dp;
@@ -20565,6 +20576,7 @@ index 0000000..dc59944
 +            AndroidUtilities.runOnUIThread(() -> {
 +                if (usd == null || converted == null || l.price <= 0) return;
 +                if ("USD".equals(l.currency)) converted.setText("≈ " + AloJRates.formatSom(l.price * usd) + uz.aloj.L.t(" · Markaziy bank kursi", " · курс ЦБ"));
++                else if (l.price / usd < 1) converted.setVisibility(View.GONE);
 +                else converted.setText("≈ $" + BozorApi.group(Math.round(l.price / usd)) + uz.aloj.L.t(" · Markaziy bank kursi", " · курс ЦБ"));
 +            });
 +        });
@@ -20685,10 +20697,10 @@ index 0000000..dc59944
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/bozor/BozorMyActivity.java b/TMessagesProj/src/main/java/uz/aloj/bozor/BozorMyActivity.java
 new file mode 100644
-index 0000000..ca1f6ff
+index 0000000..2467934
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/bozor/BozorMyActivity.java
-@@ -0,0 +1,131 @@
+@@ -0,0 +1,128 @@
 +package uz.aloj.bozor;
 +
 +import static org.telegram.messenger.AndroidUtilities.dp;
@@ -20779,13 +20791,10 @@ index 0000000..ca1f6ff
 +    private void addAdminLink() {
 +        if (favorites || col == null) return;
 +        TextView a = BozorUi.text(col.getContext(), BozorUi.gray(this), 12, false);
-+        a.setText("AloJ Bozor · admin");
++        a.setText("🛡 " + uz.aloj.L.t("Admin panelga kirish", "Вход в админ-панель"));
 +        a.setGravity(Gravity.CENTER);
 +        a.setPadding(dp(16), dp(28), dp(16), dp(16));
-+        a.setOnLongClickListener(v -> {
-+            BozorAdminActivity.open(this);
-+            return true;
-+        });
++        a.setOnClickListener(v -> BozorAdminActivity.open(this));
 +        col.addView(a, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 +    }
 +
@@ -84028,7 +84037,7 @@ index 640e841..3e67e3e 100644
    ],
    "configuration_version": "1"
 diff --git a/gradle.properties b/gradle.properties
-index 17bb1dc..d09cc15 100644
+index 17bb1dc..846bd2f 100644
 --- a/gradle.properties
 +++ b/gradle.properties
 @@ -14,13 +14,13 @@
@@ -84037,7 +84046,7 @@ index 17bb1dc..d09cc15 100644
  APP_VERSION_CODE=7303
 -APP_VERSION_NAME=13.2.2
 -APP_PACKAGE=org.telegram.messenger
-+APP_VERSION_NAME=2.2
++APP_VERSION_NAME=2.2.1
 +APP_PACKAGE=uz.aloj.messenger
  IS_PRIVATE=false
  RELEASE_KEY_PASSWORD=android
