@@ -10861,10 +10861,41 @@ index 83cbe6c..a5515ce 100644
          GRAM(R.raw.gram, R.raw.gram_reverse),
  
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-index e6478ee..f7665c6 100644
+index e6478ee..fceecc2 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/DialogsActivity.java
-@@ -3436,11 +3436,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -617,6 +617,14 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+     private FragmentContextView fragmentContextView;
+     private FrameLayout fragmentContextViewWrapper;
+     private DialogsActivityTopPanelLayout topPanelLayout;
++    private View alojWidgetView;
++
++    private void alojWidgetVisible(boolean v) {
++        try {
++            if (topPanelLayout != null && alojWidgetView != null) topPanelLayout.setViewVisible(alojWidgetView, v, true);
++        } catch (Throwable ignore) {
++        }
++    }
+     private DialogsActivityTopBubblesFadeView topBubblesFadeView;
+     private ActiveGiftAuctionsHintCell activeGiftAuctionsHintCell;
+     private DialogsHintCell dialogsHintCell;
+@@ -3242,6 +3250,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+             @Override
+             public void onSearchExpand() {
+                 searching = true;
++                alojWidgetVisible(false);
+                 if (switchItem != null) {
+                     switchItem.setVisibility(View.GONE);
+                 }
+@@ -3300,6 +3309,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+ 
+             @Override
+             public void onSearchCollapse() {
++                alojWidgetVisible(true);
+                 if (fragmentSearchField != null) {
+                     fragmentSearchField.clearSearchFiltersWithCallback();
+                 }
+@@ -3436,11 +3446,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              } else {
                  statusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(null, dp(26));
                  statusDrawable.center = true;
@@ -10878,13 +10909,14 @@ index e6478ee..f7665c6 100644
                  SpannableStringBuilder ssb = new SpannableStringBuilder(getString(R.string.AppName));
                  ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                  actionBar.setTitle(ssb, statusDrawable);
-@@ -4767,6 +4767,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -4767,6 +4777,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                  updateDialogsHint();
              });
              topPanelLayout.addView(dialogsHintCell);
 +            if (communityId == 0 && initialDialogsType == DIALOGS_TYPE_DEFAULT && folderId == 0 && uz.aloj.AloJWidget.enabled()) {
 +                try {
 +                    View alojWidget = uz.aloj.AloJWidget.create(this);
++                    alojWidgetView = alojWidget;
 +                    topPanelLayout.addView(alojWidget);
 +                    topPanelLayout.setPriority(alojWidget, 0);
 +                    topPanelLayout.setViewVisible(alojWidget, true, false);
@@ -10894,7 +10926,7 @@ index e6478ee..f7665c6 100644
  
  
              if (communityId != 0) {
-@@ -13389,6 +13398,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -13389,6 +13409,15 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
              Bundle args = new Bundle();
              presentFragment(new GroupCreateActivity(args));
          });
@@ -10910,7 +10942,7 @@ index e6478ee..f7665c6 100644
          io.add(R.drawable.outline_saved_24, getString(R.string.SavedMessages), () -> {
              Bundle args = new Bundle();
              args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
-@@ -14284,7 +14302,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
+@@ -14284,7 +14313,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                          final int logoColor = getThemedColor(Theme.key_telegram_color_dialogsLogo);
                          if (logoColor != lastLogoDrawableColor) {
                              lastLogoDrawableColor = logoColor;
@@ -12645,10 +12677,10 @@ index 0000000..978bbff
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJChatSheet.java b/TMessagesProj/src/main/java/uz/aloj/AloJChatSheet.java
 new file mode 100644
-index 0000000..a886d1f
+index 0000000..3fcb246
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/AloJChatSheet.java
-@@ -0,0 +1,584 @@
+@@ -0,0 +1,587 @@
 +package uz.aloj;
 +
 +import static org.telegram.messenger.AndroidUtilities.dp;
@@ -12725,8 +12757,11 @@ index 0000000..a886d1f
 +        items.add(L.t("🎙 Ovoz effekti: ", "🎙 Эффект голоса: ") + AloJVoiceFx.name(AloJVoiceFx.get())); icons.add(R.drawable.input_mic); acts.add(16);
 +        items.add(L.t("🗑 O'chirilgan xabarlar", "🗑 Удалённые сообщения")); icons.add(R.drawable.msg_delete); acts.add(17);
 +        items.add(L.t("⭐ Muhim xabarlar", "⭐ Важные сообщения")); icons.add(R.drawable.msg_fave); acts.add(11);
-+        items.add(L.t("🎮 XO o'yini", "🎮 Игра XO")); icons.add(R.drawable.msg_emoji_activities); acts.add(12);
-+        items.add(L.t("📈 Siz va u — statistika", "📈 Вы и собеседник — статистика")); icons.add(R.drawable.msg_stats); acts.add(13);
++        final boolean selfChat = f.getDialogId() == org.telegram.messenger.UserConfig.getInstance(f.getCurrentAccount()).getClientUserId();
++        if (!selfChat) {
++            items.add(L.t("🎮 XO o'yini", "🎮 Игра XO")); icons.add(R.drawable.msg_emoji_activities); acts.add(12);
++            items.add(L.t("📈 Siz va u — statistika", "📈 Вы и собеседник — статистика")); icons.add(R.drawable.msg_stats); acts.add(13);
++        }
 +        if (canLive) { items.add(L.t("🔴 Jonli efirga chiqish", "🔴 Начать прямой эфир")); icons.add(R.drawable.msg_voicechat); acts.add(14); }
 +        items.add(L.t("Tarjima qilib yuborish (yozgan matnim)", "Перевести мой текст перед отправкой")); icons.add(R.drawable.msg_translate); acts.add(1);
 +        items.add(L.t("Ovoz bilan yozish", "Голосовой ввод")); icons.add(R.drawable.input_mic); acts.add(2);
@@ -15095,7 +15130,7 @@ index 0000000..2d16457
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJProfileCard.java b/TMessagesProj/src/main/java/uz/aloj/AloJProfileCard.java
 new file mode 100644
-index 0000000..b329575
+index 0000000..e08ad50
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/AloJProfileCard.java
 @@ -0,0 +1,652 @@
@@ -15392,7 +15427,7 @@ index 0000000..b329575
 +            addBtn(btns, R.drawable.msg_edit, L.t("Tahrirlash", "Изменить"), false, () -> fragment.presentFragment(new org.telegram.ui.UserInfoActivity()));
 +            addBtn(btns, R.drawable.msg_qrcode, "QR", false, () -> AloJQrCard.show(fragment, userId));
 +            addBtn(btns, R.drawable.msg_share, L.t("Ulashish", "Поделиться"), false, this::shareProfile);
-+            addBtn(btns, R.drawable.msg_settings_old, L.t("Sozlamalar", "Настройки"), false, () -> fragment.presentFragment(new org.telegram.ui.SettingsActivity()));
++            addBtn(btns, R.drawable.msg_settings_old, L.t("Sozlama", "Настройки"), false, () -> fragment.presentFragment(new org.telegram.ui.SettingsActivity()));
 +            addBtn(btns, R.drawable.msg_theme, L.t("Dizayn", "Дизайн"), true, () -> AloJDesign.showSettings(fragment));
 +        } else {
 +            boolean bot = user.bot;
@@ -16868,7 +16903,7 @@ index 0000000..7564081
 +}
 diff --git a/TMessagesProj/src/main/java/uz/aloj/AloJSettingsTiles.java b/TMessagesProj/src/main/java/uz/aloj/AloJSettingsTiles.java
 new file mode 100644
-index 0000000..8e00d92
+index 0000000..d69fd1b
 --- /dev/null
 +++ b/TMessagesProj/src/main/java/uz/aloj/AloJSettingsTiles.java
 @@ -0,0 +1,223 @@
@@ -17005,7 +17040,7 @@ index 0000000..8e00d92
 +    public void update() {
 +        boolean ghost = AloJConfig.hideTyping() && AloJConfig.hideOnline();
 +        boolean dark = Theme.isCurrentThemeDark();
-+        tiles[0].set(L.t("Arvoh rejimi", "Призрак"), onOff(ghost), ghost);
++        tiles[0].set(L.t("Arvoh", "Призрак"), onOff(ghost), ghost);
 +        tiles[1].set(L.t("Tungi rejim", "Ночной режим"), dark ? L.t("Yoqiq", "Вкл") : L.t("Kunduzgi", "Дневной"), dark);
 +        tiles[2].set("Neon", onOff(AloJDesign.neon), AloJDesign.neon);
 +        tiles[3].set(L.t("Fokus", "Фокус"), AloJModes.focusOn() ? L.t("Faqat pin chatlar", "Только закреплённые") : onOff(false), AloJModes.focusOn());
@@ -82556,7 +82591,7 @@ index 640e841..3e67e3e 100644
    ],
    "configuration_version": "1"
 diff --git a/gradle.properties b/gradle.properties
-index 17bb1dc..8a2554a 100644
+index 17bb1dc..e27f87a 100644
 --- a/gradle.properties
 +++ b/gradle.properties
 @@ -14,13 +14,13 @@
@@ -82565,7 +82600,7 @@ index 17bb1dc..8a2554a 100644
  APP_VERSION_CODE=7303
 -APP_VERSION_NAME=13.2.2
 -APP_PACKAGE=org.telegram.messenger
-+APP_VERSION_NAME=2.0
++APP_VERSION_NAME=2.0.1
 +APP_PACKAGE=uz.aloj.messenger
  IS_PRIVATE=false
  RELEASE_KEY_PASSWORD=android
